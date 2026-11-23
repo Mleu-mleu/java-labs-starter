@@ -4,6 +4,7 @@ import java.util.Objects;
 public final class IssueId {
     private final String projectCode;
     private final int number;
+    
     public IssueId(String projectCode, int number){
         this.projectCode = projectCode;
         if (projectCode == null){
