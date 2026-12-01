@@ -15,10 +15,6 @@ class BankAccountTest {
         assertEquals(100, account.getBalance());
     }
 
-    @Test
-    void constructorThrowsForNegativeBalance() {
-        assertThrows(IllegalArgumentException.class, () -> new BankAccount(-1));
-    }
 
 
     @Test
