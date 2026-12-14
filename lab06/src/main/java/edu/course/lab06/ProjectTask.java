@@ -3,13 +3,21 @@ package edu.course.lab06;
 import java.util.Objects;
 
 public class ProjectTask {
+
+    // Вложенный enum прямо внутри ProjectTask
+    public enum Status {
+        NEW,
+        IN_PROGRESS,
+        DONE
+    }
+
     private String id;
     private String title;
     private String category;
-    private String status;
+    private Status status;
     private int effort;
 
-    public ProjectTask(String id, String title, String category, String status, int effort) {
+    public ProjectTask(String id, String title, String category, Status status, int effort) {
         this.id = id;
         this.title = title;
         this.category = category;
@@ -29,7 +37,7 @@ public class ProjectTask {
         return category;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 
@@ -39,14 +47,14 @@ public class ProjectTask {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o){
-            return true;
-        }
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
         ProjectTask that = (ProjectTask) o;
-        return effort == that.effort && Objects.equals(id, that.id) && Objects.equals(title, that.title) && Objects.equals(category, that.category) && Objects.equals(status, that.status);
+        return effort == that.effort
+                && Objects.equals(id, that.id)
+                && Objects.equals(title, that.title)
+                && Objects.equals(category, that.category)
+                && status == that.status;
     }
 
     @Override
