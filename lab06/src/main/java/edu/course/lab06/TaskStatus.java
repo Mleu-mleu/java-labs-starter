@@ -9,10 +9,10 @@ import java.util.Map;
 import java.util.Set;
 
 public class TaskStatus {
-    public static Map<String, Integer> countTasksByStatus(List<ProjectTask> tasks) {
-        Map<String, Integer> map = new HashMap<>();
+    public static Map<ProjectTask.Status, Integer> countTasksByStatus(List<ProjectTask> tasks) {
+        Map<ProjectTask.Status, Integer> map = new HashMap<>();
         for (ProjectTask task : tasks) {
-            String status = task.getStatus();
+            ProjectTask.Status status = task.getStatus();
             if (map.containsKey(status)) {
                 map.put(status, map.get(status) + 1);
             } else {
@@ -21,6 +21,7 @@ public class TaskStatus {
         }
         return map;
     }
+
     public static Set<String> getUniqueCategories(List<ProjectTask> tasks) {
         Set<String> category = new HashSet<>();
         for (ProjectTask task : tasks) {
